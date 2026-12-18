@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#F7F1E6" />
+  <meta name="description" content="A Royal Golden 51st Wedding Anniversary digital invitation celebrating 51 glorious years of love, companionship, and family memories." />
+  <title>51st Wedding Anniversary — A Royal Golden Invitation</title>
+
+  <!-- Google Fonts: Cormorant Garamond (Headings), Lato (Body), Caveat (Handwritten Captions) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Lato:wght@300;400;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css?v=6" />
+</head>
+<body>
+  <!-- Subtle Paper Grain Overlay -->
+  <div class="paper-grain" aria-hidden="true"></div>
+
+  <!-- Global Floating Controls (Stage Indicator + Music Toggle) -->
+  <header class="global-controls" id="global-controls" aria-label="Invitation navigation and audio">
+    <nav class="stage-progress" aria-label="Invitation chapters">
+      <button type="button" class="stage-dot is-active" data-target="section-envelope" aria-label="Stage 1: Envelope" title="Envelope"></button>
+      <span class="stage-line" aria-hidden="true"></span>
+      <button type="button" class="stage-dot" data-target="section-letter" aria-label="Stage 2: Invitation Letter" title="Invitation Letter"></button>
+      <span class="stage-line" aria-hidden="true"></span>
+      <button type="button" class="stage-dot" data-target="section-memories" aria-label="Stage 3: Our Memories" title="Our Memories"></button>
+      <span class="stage-line" aria-hidden="true"></span>
+      <button type="button" class="stage-dot" data-target="section-celebration" aria-label="Stage 4: Celebration" title="Celebration"></button>
+    </nav>
+
+    <button
+      type="button"
+      id="music-toggle"
+      class="music-toggle"
+      aria-label="Play background music"
+      aria-pressed="false"
+      title="Toggle background music"
+    >
+      <span class="music-icon music-icon--play" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 18V5l12-2v13"></path>
+          <circle cx="6" cy="18" r="3"></circle>
+          <circle cx="18" cy="16" r="3"></circle>
+        </svg>
+      </span>
+      <span class="music-icon music-icon--muted" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M11 5L6 9H2v6h4l5 4V5z"></path>
+          <line x1="23" y1="9" x2="17" y2="15"></line>
+          <line x1="17" y1="9" x2="23" y2="15"></line>
+        </svg>
+      </span>
+      <span class="music-bars" aria-hidden="true">
+        <span></span><span></span><span></span>
+      </span>
+    </button>
+  </header>
+
+  <main id="invitation-app">
+    <!-- =================================================================== -->
+    <!-- SECTION 1: THE ROYAL GOLDEN ENVELOPE — OPENING SCREEN               -->
+    <!-- =================================================================== -->
+    <section id="section-envelope" class="section section--envelope is-active" aria-label="Opening Envelope">
+      <!-- Subtle Floating Golden Dust -->
+      <canvas id="dust-canvas" class="dust-canvas" aria-hidden="true"></canvas>
+
+      <!-- Delicate Corner Floral Ornaments -->
+      <div class="screen-ornament screen-ornament--tl" aria-hidden="true"></div>
+      <div class="screen-ornament screen-ornament--tr" aria-hidden="true"></div>
+      <div class="screen-ornament screen-ornament--bl" aria-hidden="true"></div>
+      <div class="screen-ornament screen-ornament--br" aria-hidden="true"></div>
+
+      <div class="envelope-stage">
+        <p class="envelope-eyebrow" id="env-eyebrow">A SPECIAL INVITATION</p>
+
+        <div
+          id="royal-envelope"
+          class="royal-envelope"
+          role="button"
+          tabindex="0"
+          aria-label="Tap to open the 51st anniversary invitation envelope"
+        >
+          <div class="envelope-shadow" aria-hidden="true"></div>
+
+          <div class="envelope-body">
+            <!-- Inner cream letter that slides out when opened -->
+            <div class="envelope-letter-preview" aria-hidden="true">
+              <div class="letter-preview-inner">
+                <span class="letter-preview-crest">51</span>
+                <span class="letter-preview-line"></span>
+                <span class="letter-preview-line letter-preview-line--short"></span>
+              </div>
+            </div>
+
+            <!-- Envelope interior lining -->
+            <div class="envelope-lining" aria-hidden="true"></div>
+
+            <!-- Envelope pocket flaps (left, right, bottom) -->
+            <div class="envelope-flap-left" aria-hidden="true"></div>
+            <div class="envelope-flap-right" aria-hidden="true"></div>
+            <div class="envelope-flap-bottom" aria-hidden="true"></div>
+
+            <!-- Thin double golden border & corner flourishes on envelope front -->
+            <div class="envelope-gold-frame" aria-hidden="true">
+              <span class="corner-flourish corner-flourish--tl"></span>
+              <span class="corner-flourish corner-flourish--tr"></span>
+              <span class="corner-flourish corner-flourish--bl"></span>
+              <span class="corner-flourish corner-flourish--br"></span>
+            </div>
+
+            <!-- Top 3D hinged flap -->
+            <div class="envelope-flap-top" aria-hidden="true">
+              <div class="envelope-flap-top-face"></div>
+            </div>
+
+            <!-- Royal Golden Wax Seal -->
+            <div class="wax-seal" id="wax-seal" aria-hidden="true">
+              <div class="wax-seal-half wax-seal-half--left"></div>
+              <div class="wax-seal-half wax-seal-half--right"></div>
+              <div class="wax-seal-core">
+                <div class="wax-seal-shimmer"></div>
+                <svg class="wax-seal-ring" viewBox="0 0 100 100" aria-hidden="true">
+                  <circle cx="50" cy="50" r="42" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="2 3" />
+                  <circle cx="50" cy="50" r="36" fill="none" stroke="currentColor" stroke-width="0.8" />
+                </svg>
+                <div class="wax-seal-emblem">
+                  <svg class="wax-seal-heart" viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true">
+                    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+                  </svg>
+                  <span class="wax-seal-monogram" id="env-seal-monogram">51</span>
+                </div>
+              </div>
+              <div class="wax-crack-lines" aria-hidden="true">
+                <svg viewBox="0 0 100 100">
+                  <path d="M50 8 L46 32 L55 50 L44 72 L51 92" fill="none" stroke="#493A2A" stroke-width="1.8" stroke-linecap="round" />
+                  <path d="M46 32 L30 40" fill="none" stroke="#493A2A" stroke-width="1.2" stroke-linecap="round" />
+                  <path d="M55 50 L72 56" fill="none" stroke="#493A2A" stroke-width="1.2" stroke-linecap="round" />
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <p class="envelope-subtitle" id="env-subtitle">A Letter From Our Hearts</p>
+        <p class="envelope-instruction" id="env-instruction">
+          <span class="instruction-dot" aria-hidden="true"></span>
+          <span id="env-instruction-text">Tap to Open</span>
+        </p>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SECTION 2: THE FORMAL ANNIVERSARY INVITATION LETTER                 -->
+    <!-- =================================================================== -->
+    <section id="section-letter" class="section section--letter" aria-label="Formal Anniversary Invitation Letter" hidden>
+      <div class="section-inner">
+        <article class="parchment-card parchment-card--letter">
+          <!-- Subtle Antique Parchment Paper Fibres & Edge Shading -->
+          <div class="letter-paper-fibres" aria-hidden="true"></div>
+
+          <!-- Multi-Line Royal Stationery Frame with Top & Bottom Midpoint Motifs -->
+          <div class="letter-heritage-frame" aria-hidden="true">
+            <span class="letter-frame-inner"></span>
+            <svg class="letter-border-crest letter-border-crest--top" width="110" height="16" viewBox="0 0 120 20" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M8 10 H44 M76 10 H112" opacity="0.6" />
+              <path d="M44 10 C48 4, 54 4, 60 10 C66 4, 72 4, 76 10" />
+              <path d="M48 10 C52 15, 56 15, 60 10 C64 15, 68 15, 72 10" opacity="0.7" />
+              <circle cx="60" cy="10" r="2.2" fill="currentColor" />
+              <circle cx="42" cy="10" r="1.1" fill="currentColor" />
+              <circle cx="78" cy="10" r="1.1" fill="currentColor" />
+            </svg>
+            <svg class="letter-border-crest letter-border-crest--bottom" width="110" height="16" viewBox="0 0 120 20" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 10 H46 M74 10 H108" opacity="0.55" />
+              <path d="M46 10 C50 5, 55 5, 60 10 C65 5, 70 5, 74 10" />
+              <circle cx="60" cy="10" r="2" fill="currentColor" />
+            </svg>
+          </div>
+
+          <!-- Ornate Engraved Floral Corners (Connected to Border) -->
+          <svg class="letter-corner-svg letter-corner-svg--tl" width="72" height="72" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <!-- Border connection lines -->
+            <path d="M2 114 V14 C2 7, 7 2, 14 2 H114" stroke-width="1.2" opacity="0.85" />
+            <path d="M8 96 V16 C8 11, 11 8, 16 8 H96" stroke-width="0.8" opacity="0.55" />
+            <!-- Elaborate corner floral rosette & leaves -->
+            <path d="M16 16 C22 10, 30 12, 32 18 C25 22, 19 20, 16 16 Z" stroke-width="1" fill="currentColor" fill-opacity="0.08" />
+            <path d="M16 16 C10 22, 12 30, 18 32 C22 25, 20 19, 16 16 Z" stroke-width="1" fill="currentColor" fill-opacity="0.08" />
+            <path d="M18 18 C28 20, 36 28, 34 36 C26 36, 20 28, 18 18 Z" stroke-width="0.95" />
+            <circle cx="15" cy="15" r="2.6" fill="currentColor" opacity="0.8" />
+            <!-- Botanical scrollwork along top & left -->
+            <path d="M32 14 C44 8, 56 12, 64 18 C54 20, 44 18, 38 14" stroke-width="0.9" />
+            <path d="M64 18 C74 12, 84 12, 92 16" stroke-width="0.8" opacity="0.7" />
+            <path d="M14 32 C8 44, 12 56, 18 64 C20 54, 18 44, 14 38" stroke-width="0.9" />
+            <path d="M18 64 C12 74, 12 84, 16 92" stroke-width="0.8" opacity="0.7" />
+            <!-- Delicate buds & dots -->
+            <circle cx="48" cy="10" r="1.2" fill="currentColor" opacity="0.65" />
+            <circle cx="10" cy="48" r="1.2" fill="currentColor" opacity="0.65" />
+            <path d="M38 28 C44 26, 48 30, 44 35 C40 34, 38 31, 38 28 Z" stroke-width="0.8" opacity="0.75" />
+            <path d="M28 38 C26 44, 30 48, 35 44 C34 40, 31 38, 28 38 Z" stroke-width="0.8" opacity="0.75" />
+          </svg>
+
+          <svg class="letter-corner-svg letter-corner-svg--tr" width="72" height="72" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M2 114 V14 C2 7, 7 2, 14 2 H114" stroke-width="1.2" opacity="0.85" />
+            <path d="M8 96 V16 C8 11, 11 8, 16 8 H96" stroke-width="0.8" opacity="0.55" />
+            <path d="M16 16 C22 10, 30 12, 32 18 C25 22, 19 20, 16 16 Z" stroke-width="1" fill="currentColor" fill-opacity="0.08" />
+            <path d="M16 16 C10 22, 12 30, 18 32 C22 25, 20 19, 16 16 Z" stroke-width="1" fill="currentColor" fill-opacity="0.08" />
+            <path d="M18 18 C28 20, 36 28, 34 36 C26 36, 20 28, 18 18 Z" stroke-width="0.95" />
+            <circle cx="15" cy="15" r="2.6" fill="currentColor" opacity="0.8" />
+            <path d="M32 14 C44 8, 56 12, 64 18 C54 20, 44 18, 38 14" stroke-width="0.9" />
+            <path d="M64 18 C74 12, 84 12, 92 16" stroke-width="0.8" opacity="0.7" />
+            <path d="M14 32 C8 44, 12 56, 18 64 C20 54, 18 44, 14 38" stroke-width="0.9" />
+            <path d="M18 64 C12 74, 12 84, 16 92" stroke-width="0.8" opacity="0.7" />
+            <circle cx="48" cy="10" r="1.2" fill="currentColor" opacity="0.65" />
+            <circle cx="10" cy="48" r="1.2" fill="currentColor" opacity="0.65" />
+            <path d="M38 28 C44 26, 48 30, 44 35 C40 34, 38 31, 38 28 Z" stroke-width="0.8" opacity="0.75" />
+            <path d="M28 38 C26 44, 30 48, 35 44 C34 40, 31 38, 28 38 Z" stroke-width="0.8" opacity="0.75" />
+          </svg>
+
+          <svg class="letter-corner-svg letter-corner-svg--bl" width="60" height="60" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M2 94 V12 C2 6, 6 2, 12 2 H94" stroke-width="1.2" opacity="0.85" />
+            <path d="M8 78 V14 C8 10, 10 8, 14 8 H78" stroke-width="0.8" opacity="0.55" />
+            <path d="M14 14 C20 10, 26 12, 28 17 C22 20, 17 18, 14 14 Z" stroke-width="0.95" fill="currentColor" fill-opacity="0.07" />
+            <path d="M14 14 C10 20, 12 26, 17 28 C20 22, 18 17, 14 14 Z" stroke-width="0.95" fill="currentColor" fill-opacity="0.07" />
+            <circle cx="13" cy="13" r="2.2" fill="currentColor" opacity="0.75" />
+            <path d="M28 13 C38 8, 48 11, 56 16" stroke-width="0.85" opacity="0.75" />
+            <path d="M13 28 C8 38, 11 48, 16 56" stroke-width="0.85" opacity="0.75" />
+            <circle cx="42" cy="10" r="1.1" fill="currentColor" opacity="0.6" />
+            <circle cx="10" cy="42" r="1.1" fill="currentColor" opacity="0.6" />
+          </svg>
+
+          <svg class="letter-corner-svg letter-corner-svg--br" width="60" height="60" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M2 94 V12 C2 6, 6 2, 12 2 H94" stroke-width="1.2" opacity="0.85" />
+            <path d="M8 78 V14 C8 10, 10 8, 14 8 H78" stroke-width="0.8" opacity="0.55" />
+            <path d="M14 14 C20 10, 26 12, 28 17 C22 20, 17 18, 14 14 Z" stroke-width="0.95" fill="currentColor" fill-opacity="0.07" />
+            <path d="M14 14 C10 20, 12 26, 17 28 C20 22, 18 17, 14 14 Z" stroke-width="0.95" fill="currentColor" fill-opacity="0.07" />
+            <circle cx="13" cy="13" r="2.2" fill="currentColor" opacity="0.75" />
+            <path d="M28 13 C38 8, 48 11, 56 16" stroke-width="0.85" opacity="0.75" />
+            <path d="M13 28 C8 38, 11 48, 16 56" stroke-width="0.85" opacity="0.75" />
+            <circle cx="42" cy="10" r="1.1" fill="currentColor" opacity="0.6" />
+            <circle cx="10" cy="42" r="1.1" fill="currentColor" opacity="0.6" />
+          </svg>
+
+          <!-- Subtle Central Engraved Watermark (4–7% opacity) -->
+          <div class="letter-watermark" aria-hidden="true">
+            <svg width="280" height="280" viewBox="0 0 320 320" fill="none" stroke="currentColor">
+              <circle cx="160" cy="160" r="136" stroke-width="1" stroke-dasharray="3 5" />
+              <circle cx="160" cy="160" r="124" stroke-width="1.2" />
+              <circle cx="160" cy="160" r="96" stroke-width="0.8" />
+              <!-- Symmetrical Wreath Petals -->
+              <path d="M160 28 C148 44, 148 56, 160 66 C172 56, 172 44, 160 28 Z" stroke-width="1" />
+              <path d="M160 292 C148 276, 148 264, 160 254 C172 264, 172 276, 160 292 Z" stroke-width="1" />
+              <path d="M28 160 C44 148, 56 148, 66 160 C56 172, 44 172, 28 160 Z" stroke-width="1" />
+              <path d="M292 160 C276 148, 264 148, 254 160 C264 172, 276 172, 292 160 Z" stroke-width="1" />
+              <path d="M67 67 C84 70, 92 78, 94 94 C78 92, 70 84, 67 67 Z" stroke-width="0.9" />
+              <path d="M253 67 C236 70, 228 78, 226 94 C242 92, 250 84, 253 67 Z" stroke-width="0.9" />
+              <path d="M67 253 C84 250, 92 242, 94 226 C78 228, 70 236, 67 253 Z" stroke-width="0.9" />
+              <path d="M253 253 C236 250, 228 242, 226 226 C242 228, 250 236, 253 253 Z" stroke-width="0.9" />
+              <!-- Intertwined Heart / Rings Motif -->
+              <path d="M160 198 C134 178, 120 162, 120 144 C120 130, 132 120, 145 120 C153 120, 158 125, 160 130 C162 125, 167 120, 175 120 C188 120, 200 130, 200 144 C200 162, 186 178, 160 198 Z" stroke-width="1.4" />
+              <text x="160" y="168" text-anchor="middle" font-family="'Cormorant Garamond', Georgia, serif" font-size="38" font-weight="600" fill="currentColor" stroke="none">51</text>
+            </svg>
+          </div>
+
+          <div class="letter-content">
+            <!-- Decorative 51 Anniversary Emblem -->
+            <div class="anniversary-emblem" aria-label="51st Anniversary Emblem">
+              <svg class="emblem-wreath" viewBox="0 0 120 72" aria-hidden="true">
+                <path d="M36 58 C20 50, 14 34, 22 18 C25 28, 30 38, 38 46" fill="none" stroke="currentColor" stroke-width="1.2" />
+                <path d="M84 58 C100 50, 106 34, 98 18 C95 28, 90 38, 82 46" fill="none" stroke="currentColor" stroke-width="1.2" />
+                <circle cx="60" cy="36" r="24" fill="none" stroke="currentColor" stroke-width="1" />
+                <circle cx="60" cy="36" r="20" fill="none" stroke="currentColor" stroke-width="0.6" stroke-dasharray="2 2" />
+              </svg>
+              <span class="emblem-number" id="letter-emblem-number">51</span>
+            </div>
+
+            <h1 class="letter-heading" id="letter-heading">A Lifetime of Love &amp; Togetherness</h1>
+
+            <!-- Ornate Botanical Divider -->
+            <div class="letter-ornate-divider" aria-hidden="true">
+              <svg width="190" height="18" viewBox="0 0 280 28" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="6" y1="14" x2="106" y2="14" stroke-width="0.85" opacity="0.65" />
+                <line x1="174" y1="14" x2="274" y2="14" stroke-width="0.85" opacity="0.65" />
+                <!-- Symmetrical scrollwork & leaves -->
+                <path d="M106 14 C114 7, 122 7, 128 14 C122 21, 114 21, 106 14 Z" stroke-width="0.9" fill="currentColor" fill-opacity="0.08" />
+                <path d="M174 14 C166 7, 158 7, 152 14 C158 21, 166 21, 174 14 Z" stroke-width="0.9" fill="currentColor" fill-opacity="0.08" />
+                <!-- Central floral motif -->
+                <path d="M140 5 C136 10, 136 18, 140 23 C144 18, 144 10, 140 5 Z" stroke-width="1" fill="currentColor" fill-opacity="0.12" />
+                <path d="M131 14 C135 10, 145 10, 149 14 C145 18, 135 18, 131 14 Z" stroke-width="1" fill="currentColor" fill-opacity="0.12" />
+                <circle cx="140" cy="14" r="2" fill="currentColor" />
+                <circle cx="98" cy="14" r="1.2" fill="currentColor" opacity="0.7" />
+                <circle cx="182" cy="14" r="1.2" fill="currentColor" opacity="0.7" />
+              </svg>
+            </div>
+
+            <p class="letter-intro" id="letter-intro">
+              With immense happiness and gratitude, we invite you to celebrate
+            </p>
+
+            <p class="letter-milestone" id="letter-milestone">51 Glorious Years</p>
+
+            <p class="letter-subtext" id="letter-subtext">
+              of love, companionship, laughter and countless beautiful memories.
+            </p>
+
+            <div class="couple-names" aria-label="Celebrating couple">
+              <span class="couple-name" id="couple-grandfather">[GRANDFATHER_NAME]</span>
+              <span class="couple-and">and</span>
+              <span class="couple-name" id="couple-grandmother">[GRANDMOTHER_NAME]</span>
+            </div>
+
+            <!-- Subtle Ornate Divider -->
+            <div class="letter-ornate-divider letter-ornate-divider--subtle" aria-hidden="true">
+              <svg width="160" height="15" viewBox="0 0 240 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="12" y1="12" x2="94" y2="12" stroke-width="0.8" opacity="0.55" />
+                <line x1="146" y1="12" x2="228" y2="12" stroke-width="0.8" opacity="0.55" />
+                <path d="M94 12 C102 7, 108 7, 114 12 C108 17, 102 17, 94 12 Z" stroke-width="0.85" />
+                <path d="M146 12 C138 7, 132 7, 126 12 C132 17, 138 17, 146 12 Z" stroke-width="0.85" />
+                <circle cx="120" cy="12" r="2.2" fill="currentColor" />
+              </svg>
+            </div>
+
+            <p class="letter-closing" id="letter-closing">
+              Together with our family, we invite you to join us in celebrating this beautiful milestone.
+            </p>
+
+            <p class="letter-signoff" id="letter-signoff">With love, from the family.</p>
+
+            <div class="section-actions">
+              <button type="button" id="btn-to-memories" class="royal-btn royal-btn--primary">
+                <span id="btn-to-memories-text">Continue to Our Memories</span>
+                <span class="btn-arrow" aria-hidden="true">&rarr;</span>
+              </button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SECTION 3: OUR MEMORIES — INTERACTIVE VINTAGE NOTEBOOK              -->
+    <!-- =================================================================== -->
+    <section id="section-memories" class="section section--memories" aria-label="Our Memories Scrapbook" hidden>
+      <div class="section-inner section-inner--wide">
+        <div class="memories-header">
+          <p class="memories-kicker" id="memories-kicker">A Walk Through Time</p>
+          <h2 class="memories-title" id="memories-title">Our Cherished Memories</h2>
+        </div>
+
+        <!-- Open Vintage Notebook -->
+        <div class="notebook-wrapper">
+          <div class="notebook-book" id="notebook-book">
+            <!-- Center Spine (Desktop two-page spread) -->
+            <div class="notebook-spine" aria-hidden="true">
+              <span class="spine-stitch"></span>
+              <span class="spine-stitch"></span>
+              <span class="spine-stitch"></span>
+            </div>
+
+            <!-- Left Page: Vintage Polaroid / Printed Photograph -->
+            <div class="notebook-page notebook-page--left">
+              <div class="page-texture" aria-hidden="true"></div>
+              <span class="chapter-stamp" id="memory-chapter-stamp">Chapter I</span>
+
+              <figure class="polaroid-frame" id="polaroid-frame">
+                <span class="photo-tape photo-tape--tl" aria-hidden="true"></span>
+                <span class="photo-tape photo-tape--br" aria-hidden="true"></span>
+
+                <button
+                  type="button"
+                  class="polaroid-photo-btn"
+                  id="polaroid-photo-btn"
+                  aria-label="Enlarge memory photograph"
+                >
+                  <img
+                    id="memory-image"
+                    src="assets/images/photo-1.jpg"
+                    alt="Memory photograph"
+                    loading="eager"
+                  />
+                  <span class="photo-zoom-hint" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8">
+                      <circle cx="11" cy="11" r="7"></circle>
+                      <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                      <line x1="11" y1="8" x2="11" y2="14"></line>
+                      <line x1="8" y1="11" x2="14" y2="11"></line>
+                    </svg>
+                    Tap to enlarge
+                  </span>
+                </button>
+
+                <figcaption class="polaroid-caption-strip" id="polaroid-mini-label">
+                  51 Years of Love
+                </figcaption>
+              </figure>
+            </div>
+
+            <!-- Right Page: Handwritten Heading & Memory Caption -->
+            <div class="notebook-page notebook-page--right">
+              <div class="page-texture" aria-hidden="true"></div>
+
+              <!-- Delicate Pressed Dried Flower Sprig -->
+              <div class="botanical-ornament" aria-hidden="true">
+                <svg width="72" height="44" viewBox="0 0 80 48" fill="none" stroke="currentColor" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M10 38 Q38 25 68 11" />
+                  <path d="M26 30 C20 21, 24 13, 32 15 C32 22, 29 27, 26 30 Z" fill="currentColor" fill-opacity="0.12" />
+                  <path d="M43 22 C41 12, 47 6, 53 11 C50 17, 47 20, 43 22 Z" fill="currentColor" fill-opacity="0.12" />
+                  <path d="M35 27 C41 34, 49 35, 51 28 C45 26, 40 26, 35 27 Z" fill="currentColor" fill-opacity="0.1" />
+                  <circle cx="68" cy="11" r="2.2" fill="currentColor" opacity="0.65" />
+                  <circle cx="62" cy="14" r="1.4" fill="currentColor" opacity="0.5" />
+                </svg>
+                <span class="scrapbook-margin-note">Family Album</span>
+              </div>
+
+              <div class="memory-text-block" id="memory-text-block">
+                <h3 class="memory-heading" id="memory-heading">Where It All Began</h3>
+                <div class="gold-divider gold-divider--left" aria-hidden="true">
+                  <span class="gold-divider-diamond"></span>
+                </div>
+                <p class="memory-caption" id="memory-caption">
+                  Every beautiful journey begins with a moment. This was the beginning of a lifetime of togetherness.
+                </p>
+              </div>
+
+              <div class="notebook-page-footer">
+                <span class="page-number-badge" id="page-indicator" aria-live="polite">01 / 04</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Notebook Controls -->
+          <div class="notebook-controls" aria-label="Notebook page navigation">
+            <button type="button" id="btn-prev-page" class="notebook-nav-btn" aria-label="Previous memory page">
+              <span aria-hidden="true">&larr;</span>
+              <span>Previous</span>
+            </button>
+
+            <div class="notebook-dots" id="notebook-dots" aria-hidden="true">
+              <span class="nb-dot is-active"></span>
+              <span class="nb-dot"></span>
+              <span class="nb-dot"></span>
+              <span class="nb-dot"></span>
+            </div>
+
+            <button type="button" id="btn-next-page" class="notebook-nav-btn" aria-label="Next memory page">
+              <span>Next</span>
+              <span aria-hidden="true">&rarr;</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="memories-cta-wrap" id="memories-cta-wrap">
+          <button type="button" id="btn-to-celebration" class="royal-btn royal-btn--primary">
+            <span id="btn-to-celebration-text">Continue to the Celebration</span>
+            <span class="btn-arrow" aria-hidden="true">&rarr;</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SECTION 4: THE FINAL CELEBRATION INVITATION                         -->
+    <!-- =================================================================== -->
+    <section id="section-celebration" class="section section--celebration" aria-label="Celebration Details" hidden>
+      <div class="section-inner">
+        <article class="parchment-card parchment-card--celebration">
+          <div class="card-double-border" aria-hidden="true"></div>
+          <span class="floral-corner floral-corner--tl" aria-hidden="true"></span>
+          <span class="floral-corner floral-corner--tr" aria-hidden="true"></span>
+          <span class="floral-corner floral-corner--bl" aria-hidden="true"></span>
+          <span class="floral-corner floral-corner--br" aria-hidden="true"></span>
+
+          <div class="celebration-content">
+            <p class="celebration-kicker">THE CELEBRATION</p>
+            <h2 class="celebration-heading" id="celebration-heading">Let Us Celebrate Together!</h2>
+            <p class="celebration-subtext" id="celebration-subtext">
+              Join us as we celebrate 51 beautiful years of love, companionship and togetherness.
+            </p>
+
+            <div class="gold-divider" aria-hidden="true">
+              <span class="gold-divider-diamond"></span>
+            </div>
+
+            <!-- Formal Stationery Event Details -->
+            <dl class="event-details">
+              <div class="event-detail-row">
+                <dt class="event-detail-label">
+                  <svg class="detail-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                    <rect x="3" y="4" width="18" height="18" rx="2"></rect>
+                    <line x1="16" y1="2" x2="16" y2="6"></line>
+                    <line x1="8" y1="2" x2="8" y2="6"></line>
+                    <line x1="3" y1="10" x2="21" y2="10"></line>
+                  </svg>
+                  DATE
+                </dt>
+                <dd class="event-detail-value" id="event-date">[EVENT_DATE]</dd>
+              </div>
+
+              <div class="detail-hairline" aria-hidden="true"></div>
+
+              <div class="event-detail-row">
+                <dt class="event-detail-label">
+                  <svg class="detail-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                    <circle cx="12" cy="12" r="9"></circle>
+                    <polyline points="12 7 12 12 15 14"></polyline>
+                  </svg>
+                  TIME
+                </dt>
+                <dd class="event-detail-value" id="event-time">[EVENT_TIME]</dd>
+              </div>
+
+              <div class="detail-hairline" aria-hidden="true"></div>
+
+              <div class="event-detail-row">
+                <dt class="event-detail-label">
+                  <svg class="detail-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                    <circle cx="12" cy="10" r="3"></circle>
+                  </svg>
+                  VENUE
+                </dt>
+                <dd class="event-detail-value event-detail-value--venue" id="event-venue">[VENUE_NAME]</dd>
+              </div>
+
+              <div class="detail-hairline" aria-hidden="true"></div>
+
+              <div class="event-detail-row">
+                <dt class="event-detail-label">ADDRESS</dt>
+                <dd class="event-detail-value event-detail-value--address">
+                  <a
+                    id="event-address-link"
+                    class="address-map-link"
+                    href="https://www.google.com/maps/search/?api=1&query=VENUE_ADDRESS"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    title="Open venue location in Google Maps"
+                  >
+                    <svg class="address-pin-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                      <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                      <circle cx="12" cy="10" r="3"></circle>
+                    </svg>
+                    <span id="event-address">[COMPLETE_VENUE_ADDRESS]</span>
+                  </a>
+                  <span class="address-map-hint" aria-hidden="true">Tap address to open in Google Maps</span>
+                </dd>
+              </div>
+            </dl>
+
+            <!-- Footer Message -->
+            <footer class="celebration-footer">
+              <p class="footer-line" id="footer-line-1">Your presence is the greatest gift.</p>
+              <p class="footer-line" id="footer-line-2">We look forward to celebrating this special milestone with you!</p>
+              <p class="footer-signature" id="footer-signature">Made with love by the family ❤️</p>
+            </footer>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- Native Accessible Lightbox Dialog for Memory Photographs -->
+  <dialog id="photo-lightbox" class="photo-lightbox" aria-labelledby="lightbox-heading">
+    <div class="lightbox-card">
+      <button type="button" id="lightbox-close" class="lightbox-close" aria-label="Close photograph">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+      <figure class="lightbox-figure">
+        <img id="lightbox-image" src="" alt="" />
+        <figcaption class="lightbox-caption">
+          <h3 id="lightbox-heading"></h3>
+          <p id="lightbox-text"></p>
+        </figcaption>
+      </figure>
+    </div>
+  </dialog>
+
+  <!-- Subtle Status Toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <!-- Background Audio Element -->
+  <audio id="bg-music" preload="none" loop></audio>
+
+  <script src="config/invitation.js?v=6"></script>
+  <script src="script.js?v=6"></script>
+</body>
+</html>
